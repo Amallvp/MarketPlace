@@ -7,6 +7,9 @@ const { enquiryController } = enquiryContainer.cradle;
 
 const router = express.Router();
 
+
+// Customer Routes  //
+
 router
   .route("/create")
   .post(
@@ -14,5 +17,27 @@ router
     requireRole(ROLES.CUSTOMER),
     enquiryController.createEnquiry.bind(enquiryController)
   );
+
+
+  router
+  .route("/myList")
+  .get(
+    protect,
+    requireRole(ROLES.CUSTOMER),
+    enquiryController.myEnquires.bind(enquiryController)
+  );
+
+
+
+// Inspector Routes  //
+
+router
+  .route("/allenquiries")
+  .get(
+    protect,
+    requireRole(ROLES.INSPECTOR),
+    enquiryController.getEnquires.bind(enquiryController)
+  );
+
 
 export default router;

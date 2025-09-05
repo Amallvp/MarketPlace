@@ -23,6 +23,6 @@ const bidSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-bidSchema.index({ enquiry: 1, inspector: 1 }, { unique: true });
+bidSchema.index({ enquiry: 1, inspector: 1 });
 
 export default mongoose.model("Bid", bidSchema);
